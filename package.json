@@ -6,7 +6,12 @@
   "scripts": {
     "server": "dotnet run --project Heroes.Server/Heroes.Server.csproj",
     "app": "pnpm --filter ng-client start",
-    "start": "concurrently --kill-others \"pnpm server\" \"pnpm app\""
+    "start": "concurrently --kill-others \"pnpm server\" \"pnpm app\"",
+    "fmt": "pnpm --filter ng-client fmt",
+    "fmt:check": "pnpm --filter ng-client fmt:check",
+    "lint": "pnpm --filter ng-client lint",
+    "build": "pnpm --filter ng-client build",
+    "test": "pnpm --filter ng-client test"
   },
   "repository": {
     "type": "git",
@@ -15,7 +20,7 @@
   "keywords": [],
   "author": "",
   "devDependencies": {
-    "concurrently": "^4.1.0"
+    "concurrently": "^10.1.0"
   },
   "license": "ISC",
   "bugs": {

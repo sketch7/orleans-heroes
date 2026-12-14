@@ -6,19 +6,10 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
-  },
-  "prettier": {
-    "printWidth": 100,
-    "singleQuote": true,
-    "overrides": [
-      {
-        "files": "*.html",
-        "options": {
-          "parser": "angular"
-        }
-      }
-    ]
+    "test": "ng test --watch=false",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --deny-warnings src"
   },
   "private": true,
   "dependencies": {
@@ -28,20 +19,22 @@
     "@angular/forms": "^22.3.3",
     "@angular/platform-browser": "^22.3.3",
     "@angular/router": "^22.3.3",
-    "@ssv/signalr-client": "^5.1.0",
     "@microsoft/signalr": "^10.0.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "@ssv/signalr-client": "^5.1.0",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
     "@angular/build": "^22.3.1",
     "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^22.3.3",
-    "@tailwindcss/postcss": "^4.1.12",
-    "jsdom": "^27.1.0",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.1.12",
+    "@tailwindcss/postcss": "^4.3.5",
+    "jsdom": "^31.3.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
-    "vitest": "^4.0.8"
+    "vitest": "^5.1.2"
   }
 }
