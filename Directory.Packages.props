@@ -7,14 +7,14 @@
     <SignalrOrleansBaseLinkPath>..\..\Sketch7.SignalR.Orleans</SignalrOrleansBaseLinkPath>
     <MultitenancyBaseLinkPath>..\..\Sketch7.dotnet.multitenancy</MultitenancyBaseLinkPath>
     <!-- framework -->
-    <MicrosoftExtensionsVersion>11.0.1</MicrosoftExtensionsVersion>
+    <MicrosoftExtensionsVersion>10.0.16</MicrosoftExtensionsVersion>
     <MicrosoftAspnetCoreVersion>10.0.16</MicrosoftAspnetCoreVersion>
 
     <!-- vendors -->
     <OrleansVersion>10.4.2</OrleansVersion>
-    <SignalROrleansVersion>9.0.0-rc.1</SignalROrleansVersion>
+    <SignalROrleansVersion>9.0.0-rc.3</SignalROrleansVersion>
     <!-- <SignalROrleansVersion>link</SignalROrleansVersion> -->
-    <MultitenancyVersion>1.0.0-rc.2</MultitenancyVersion>
+    <MultitenancyVersion>1.0.0</MultitenancyVersion>
     <!-- <MultitenancyVersion>link</MultitenancyVersion> -->
   </PropertyGroup>
 
@@ -27,17 +27,17 @@
   </ItemGroup>
 
   <ItemGroup Label="Microsoft.Extensions">
-    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.CommandLine" Version="$(MicrosoftExtensionsVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="$(MicrosoftExtensionsVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="$(MicrosoftExtensionsVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="$(MicrosoftExtensionsVersion)" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftExtensionsVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(MicrosoftExtensionsVersion)" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup Label="ASP.NET Core">
@@ -62,19 +62,19 @@
 
   <ItemGroup Label="Serilog">
     <PackageVersion Include="Serilog" Version="4.4.2" />
-    <PackageVersion Include="Serilog.AspNetCore" Version="11.0.1" />
-    <PackageVersion Include="Serilog.Extensions.Hosting" Version="11.0.1" />
+    <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Extensions.Hosting" Version="10.0.0" />
     <PackageVersion Include="Serilog.Enrichers.Demystify" Version="1.0.0-dev-00019" />
     <PackageVersion Include="Serilog.Enrichers.Environment" Version="3.0.1" />
-    <PackageVersion Include="Serilog.Extensions.Logging" Version="11.0.1" />
-    <PackageVersion Include="Serilog.Settings.Configuration" Version="11.0.1" />
+    <PackageVersion Include="Serilog.Extensions.Logging" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Settings.Configuration" Version="10.0.1" />
     <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.2" />
   </ItemGroup>
 
   <ItemGroup Label="Other">
     <!-- Pin patched versions of dependencies brought in by Orleans and Microsoft.Extensions. -->
-    <PackageVersion Include="System.Text.Json" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageVersion Include="Humanizer.Core" Version="3.0.10" />
     <PackageVersion Include="System.Reactive.Linq" Version="6.1.0" />
   </ItemGroup>
@@ -85,6 +85,6 @@
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.16" />
   </ItemGroup>
 </Project>
