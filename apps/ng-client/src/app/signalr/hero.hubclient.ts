@@ -15,12 +15,20 @@ export interface Hero {
 export type HeroRoleType = "assassin" | "fighter" | "mage" | "support" | "tank" | "marksman";
 
 export interface HeroHub {
-	Send: string;
-	GetUpdates: string;
-	HeroChanged: string;
-	AddToGroup: string;
-	AddToGroups: string[];
-	Echo: number;
+	events: {
+		Send(message: string): void;
+		HeroChanged(hero: Hero): void;
+	};
+	methods: {
+		AddToGroup(name: string): Promise<void>;
+		AddToGroups(groups: string[]): Promise<void>;
+		StreamUnsubscribe(methodName: string, id: string): Promise<void>;
+		Echo(message: string): Promise<string>;
+		EchoGroup(message: string[]): Promise<string>;
+	};
+	streams: {
+		GetUpdates(id: string): Hero;
+	};
 }
 
 const connectionKey = "hero";
@@ -48,11 +56,11 @@ export class HeroHubClient {
 	}
 
 	send$(): Observable<string> {
-		return this.connection.on<string>("Send");
+		return this.connection.on("Send");
 	}
 
 	heroChanged$(): Observable<Hero> {
-		return this.connection.on<Hero>("HeroChanged");
+		return this.connection.on("HeroChanged");
 	}
 
 	addToGroup$(groupId: string): Observable<void> {

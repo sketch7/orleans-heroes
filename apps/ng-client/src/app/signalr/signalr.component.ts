@@ -66,7 +66,7 @@ export class SignalrComponent {
 	}
 
 	subscribe() {
-		// this.#singed$$ = this.hubConnection.stream<Hero>("GetUpdates", "singed")
+		// this.#singed$$ = this.hubConnection.stream("GetUpdates", "singed")
 		// 	.subscribe(x => console.log(`${this.source} stream :: singed`, x));
 
 		this.#hubClient
@@ -99,7 +99,7 @@ export class SignalrComponent {
 				takeUntilDestroyed(this.#destroyRef),
 			)
 			.subscribe();
-		// this.#kha$$ = this.hubConnection.stream<Hero>("GetUpdates", "kha-zix")
+		// this.#kha$$ = this.hubConnection.stream("GetUpdates", "kha-zix")
 		// 	.subscribe(x => console.log(`${this.source} stream :: kha`, x));
 	}
 
