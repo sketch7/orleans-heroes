@@ -134,14 +134,5 @@ public sealed class HeroesWebApplicationFactory : WebApplicationFactory<Program>
 		{
 			// Orleans/SignalR grain deactivation exceeded the cap — proceed without blocking.
 		}
-		catch (Exception ex) when (ex is Orleans.Runtime.SiloUnavailableException
-			|| ex is AggregateException aggregate
-				&& aggregate.Flatten().InnerExceptions.All(error => error is Orleans.Runtime.SiloUnavailableException))
-		{
-			// Sketch7.SignalR.Orleans 9.0.0-rc.1 tries to unregister streams after
-			// the embedded silo has stopped. Only tolerate that known teardown error;
-			// connection, assertion, and other disposal failures still fail the run.
-			Console.Error.WriteLine($"Known SignalR.Orleans teardown limitation: {ex.Message}");
-		}
 	}
 }
