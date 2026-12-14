@@ -18,15 +18,13 @@ export interface Group {
 	// imports: [JsonPipe],
 })
 export class SignalrComponent {
-
 	readonly signalrVersion = VERSION;
 
 	readonly #destroyRef = inject(DestroyRef);
 	readonly #hubClient = inject(HeroHubClient);
 
 	readonly hubConnection = this.#hubClient.get();
-	readonly connectionState = toSignal(this.hubConnection.connectionState$)
-
+	readonly connectionState = toSignal(this.hubConnection.connectionState$);
 
 	readonly availableGroups: Group[] = [
 		{ id: "lol/hero", name: "All LoL" },
@@ -54,9 +52,7 @@ export class SignalrComponent {
 	constructor() {
 		this.hubConnection = this.#hubClient.get();
 
-		this.hubConnection.connectionState$.pipe(
-			takeUntilDestroyed(),
-		).subscribe(x => {
+		this.hubConnection.connectionState$.pipe(takeUntilDestroyed()).subscribe(x => {
 			console.log(`${this.#source} :: Status Changed :: ${JSON.stringify(x)}`);
 		});
 
@@ -67,39 +63,42 @@ export class SignalrComponent {
 		this.#destroyRef.onDestroy(() => {
 			this.dispose();
 		});
-
 	}
 
 	subscribe() {
 		// this.#singed$$ = this.hubConnection.stream<Hero>("GetUpdates", "singed")
 		// 	.subscribe(x => console.log(`${this.source} stream :: singed`, x));
 
-		this.#hubClient.send$().pipe(
-			takeUntilDestroyed(this.#destroyRef)
-		).subscribe((val: string) => {
-			console.log(`${this.#source} send :: data received >>>`, val);
-		});
+		this.#hubClient
+			.send$()
+			.pipe(takeUntilDestroyed(this.#destroyRef))
+			.subscribe((val: string) => {
+				console.log(`${this.#source} send :: data received >>>`, val);
+			});
 
-		this.#heroChange$$ = this.#hubClient.heroChanged$().pipe(
-			tap(x => console.log(`${this.#source} send :: data received >>>`, x)),
-			map(heroChange => {
-				const currentState = this.heroesState();
-				let hero = currentState[heroChange.id];
-				if (hero) {
-					hero = { ...hero, ...heroChange };
-				} else {
-					hero = heroChange;
-				}
-				return hero;
-			}),
-			tap(hero => {
-				this.heroesState.update(state => ({
-					...state,
-					[hero.id]: hero
-				}));
-			}),
-			takeUntilDestroyed(this.#destroyRef),
-		).subscribe();
+		this.#heroChange$$ = this.#hubClient
+			.heroChanged$()
+			.pipe(
+				tap(x => console.log(`${this.#source} send :: data received >>>`, x)),
+				map(heroChange => {
+					const currentState = this.heroesState();
+					let hero = currentState[heroChange.id];
+					if (hero) {
+						hero = { ...hero, ...heroChange };
+					} else {
+						hero = heroChange;
+					}
+					return hero;
+				}),
+				tap(hero => {
+					this.heroesState.update(state => ({
+						...state,
+						[hero.id]: hero,
+					}));
+				}),
+				takeUntilDestroyed(this.#destroyRef),
+			)
+			.subscribe();
 		// this.#kha$$ = this.hubConnection.stream<Hero>("GetUpdates", "kha-zix")
 		// 	.subscribe(x => console.log(`${this.source} stream :: kha`, x));
 	}
@@ -110,14 +109,15 @@ export class SignalrComponent {
 	}
 
 	connect() {
-		this.hubConnection.connect(() => {
-			console.log("setting data..");
-			return { token: "cla-key" };
-		}).pipe(
-			takeUntilDestroyed(this.#destroyRef)
-		).subscribe(() => {
-			console.log(`${this.#source} connected!!`);
-		});
+		this.hubConnection
+			.connect(() => {
+				console.log("setting data..");
+				return { token: "cla-key" };
+			})
+			.pipe(takeUntilDestroyed(this.#destroyRef))
+			.subscribe(() => {
+				console.log(`${this.#source} connected!!`);
+			});
 	}
 
 	send() {
@@ -133,8 +133,7 @@ export class SignalrComponent {
 	}
 
 	invoke() {
-		this.hubConnection.invoke("Echo", "fucking builds")
-			.subscribe(x => console.log(`${this.#source} invoke :: result`, x));
+		this.hubConnection.invoke("Echo", "fucking builds").subscribe(x => console.log(`${this.#source} invoke :: result`, x));
 	}
 
 	setData() {
@@ -153,5 +152,4 @@ export class SignalrComponent {
 		this.#singed$$.unsubscribe();
 		this.#heroChange$$.unsubscribe();
 	}
-
 }

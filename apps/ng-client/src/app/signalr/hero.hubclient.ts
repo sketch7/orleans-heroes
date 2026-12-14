@@ -1,6 +1,6 @@
-import { Observable } from "rxjs";
 import { inject, Injectable } from "@angular/core";
 import { HubConnectionFactory, HubConnection } from "@ssv/signalr-client";
+import { Observable } from "rxjs";
 
 export interface Hero {
 	id: string;
@@ -12,13 +12,7 @@ export interface Hero {
 	health?: number;
 }
 
-export type HeroRoleType =
-	| "assassin"
-	| "fighter"
-	| "mage"
-	| "support"
-	| "tank"
-	| "marksman";
+export type HeroRoleType = "assassin" | "fighter" | "mage" | "support" | "tank" | "marksman";
 
 export interface HeroHub {
 	Send: string;
@@ -32,27 +26,26 @@ export interface HeroHub {
 const connectionKey = "hero";
 
 @Injectable({
-	providedIn: "root"
+	providedIn: "root",
 })
 export class HeroHubClient {
-
 	readonly connection: HubConnection<HeroHub>;
 
 	constructor() {
 		const hubFactory = inject(HubConnectionFactory);
-		hubFactory.create(
-			{
-				key: connectionKey,
-				endpointUri: `http://localhost:6600/real-time/hero`,
-				// configureSignalRHubConnection: hub => {
-				// 	hub.keepAliveIntervalInMilliseconds = 2000
-				// }
-			}
-		);
+		hubFactory.create({
+			key: connectionKey,
+			endpointUri: `http://localhost:6600/real-time/hero`,
+			// configureSignalRHubConnection: hub => {
+			// 	hub.keepAliveIntervalInMilliseconds = 2000
+			// }
+		});
 		this.connection = hubFactory.get<HeroHub>(connectionKey);
 	}
 
-	get(): HubConnection<HeroHub> { return this.connection; }
+	get(): HubConnection<HeroHub> {
+		return this.connection;
+	}
 
 	send$(): Observable<string> {
 		return this.connection.on<string>("Send");
@@ -69,5 +62,4 @@ export class HeroHubClient {
 	addToGroups$(groups: string[]): Observable<void> {
 		return this.connection.send("AddToGroups", groups);
 	}
-
 }
