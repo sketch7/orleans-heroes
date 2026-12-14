@@ -233,3 +233,5 @@ _artifact
 # System Files
 .DS_Store
 Thumbs.db
+# Angular application build output
+/apps/ng-client/dist/

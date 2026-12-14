@@ -213,11 +213,11 @@ importers:
         specifier: ^22.3.3
         version: 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@microsoft/signalr':
-        specifier: ^10.0.0
-        version: 10.0.0
+        specifier: ^10.0.11
+        version: 10.0.11
       '@ssv/signalr-client':
         specifier: file:/tmp/ssv-signalr-client-0.0.0-PLACEHOLDER.tgz
-        version: file:../../../../../../tmp/ssv-signalr-client-0.0.0-PLACEHOLDER.tgz(@microsoft/signalr@10.0.0)(rxjs@7.8.2)
+        version: file:../../../../../../tmp/ssv-signalr-client-0.0.0-PLACEHOLDER.tgz(@microsoft/signalr@10.0.11)(rxjs@7.8.2)
       rxjs:
         specifier: ~7.8.2
         version: 7.8.2
@@ -867,8 +867,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@microsoft/signalr@10.0.0':
-    resolution: {integrity: sha512-0BRqz/uCx3JdrOqiqgFhih/+hfTERaUfCZXFB52uMaZJrKaPRzHzMuqVsJC/V3pt7NozcNXGspjKiQEK+X7P2w==}
+  '@microsoft/signalr@10.0.11':
+    resolution: {integrity: sha512-FulOJ2EEtKvLQcswe/U7v8pzyXyk7Jua5xgWJPPwyQU/2Z9ORvKcVjyO75VvLsem+CJ1ORRexJ+7Bz1FCei2aw==}
 
   '@modelcontextprotocol/core@2.4.0':
     resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
@@ -3583,7 +3583,7 @@ snapshots:
   '@lmdb/lmdb-win32-x64@3.5.9':
     optional: true
 
-  '@microsoft/signalr@10.0.0':
+  '@microsoft/signalr@10.0.11':
     dependencies:
       abort-controller: 3.0.0
       eventsource: 2.0.2
@@ -4064,9 +4064,9 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@ssv/signalr-client@file:../../../../../../tmp/ssv-signalr-client-0.0.0-PLACEHOLDER.tgz(@microsoft/signalr@10.0.0)(rxjs@7.8.2)':
+  '@ssv/signalr-client@file:../../../../../../tmp/ssv-signalr-client-0.0.0-PLACEHOLDER.tgz(@microsoft/signalr@10.0.11)(rxjs@7.8.2)':
     dependencies:
-      '@microsoft/signalr': 10.0.0
+      '@microsoft/signalr': 10.0.11
       rxjs: 7.8.2
 
   '@standard-schema/spec@1.1.0': {}
