@@ -121,15 +121,15 @@ export class SignalrComponent {
 	}
 
 	send() {
-		this.hubConnection.send("StreamUnsubscribe", "fakeMethod", "sad");
+		this.hubConnection.send("StreamUnsubscribe", "fakeMethod", "sad").subscribe();
 	}
 
 	subscribeToGroup() {
-		this.#hubClient.addToGroup$(this.selectedGroupId());
+		this.#hubClient.addToGroup$(this.selectedGroupId()).subscribe();
 	}
 
 	subscribeToGroups() {
-		this.#hubClient.addToGroups$(["lol/hero", "hots/hero"]);
+		this.#hubClient.addToGroups$(["lol/hero", "hots/hero"]).subscribe();
 	}
 
 	invoke() {
