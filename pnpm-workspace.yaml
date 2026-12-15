@@ -10,6 +10,5 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
-
-overrides:
-  "@ssv/signalr-client": "file:/tmp/ssv-signalr-client-0.0.0-PLACEHOLDER.tgz"
+minimumReleaseAgeExclude:
+  - "@ssv/signalr-client@6.0.0-rc.2"
