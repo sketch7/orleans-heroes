@@ -11,7 +11,8 @@
     "fmt:check": "pnpm --filter ng-client fmt:check",
     "lint": "pnpm --filter ng-client lint",
     "build": "pnpm --filter ng-client build",
-    "test": "pnpm --filter ng-client test"
+    "test": "pnpm --filter ng-client test",
+    "prepare": "skills sync -y -r"
   },
   "repository": {
     "type": "git",
@@ -20,7 +21,8 @@
   "keywords": [],
   "author": "",
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "concurrently": "^10.1.0",
+    "skills": "^1.11.0"
   },
   "license": "ISC",
   "bugs": {
