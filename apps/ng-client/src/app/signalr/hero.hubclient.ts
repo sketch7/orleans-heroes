@@ -1,6 +1,6 @@
-import { Observable } from "rxjs";
 import { inject, Injectable } from "@angular/core";
 import { HubConnectionFactory, HubConnection } from "@ssv/signalr-client";
+import { Observable } from "rxjs";
 
 export interface Hero {
 	id: string;
@@ -12,54 +12,55 @@ export interface Hero {
 	health?: number;
 }
 
-export type HeroRoleType =
-	| "assassin"
-	| "fighter"
-	| "mage"
-	| "support"
-	| "tank"
-	| "marksman";
+export type HeroRoleType = "assassin" | "fighter" | "mage" | "support" | "tank" | "marksman";
 
 export interface HeroHub {
-	Send: string;
-	GetUpdates: string;
-	HeroChanged: string;
-	AddToGroup: string;
-	AddToGroups: string[];
-	Echo: number;
+	events: {
+		Send(message: string): void;
+		HeroChanged(hero: Hero): void;
+	};
+	methods: {
+		AddToGroup(name: string): Promise<void>;
+		AddToGroups(groups: string[]): Promise<void>;
+		StreamUnsubscribe(methodName: string, id: string): Promise<void>;
+		Echo(message: string): Promise<string>;
+		EchoGroup(message: string[]): Promise<string>;
+	};
+	streams: {
+		GetUpdates(id: string): Hero;
+	};
 }
 
 const connectionKey = "hero";
 
 @Injectable({
-	providedIn: "root"
+	providedIn: "root",
 })
 export class HeroHubClient {
-
 	readonly connection: HubConnection<HeroHub>;
 
 	constructor() {
 		const hubFactory = inject(HubConnectionFactory);
-		hubFactory.create(
-			{
-				key: connectionKey,
-				endpointUri: `http://localhost:6600/real-time/hero`,
-				// configureSignalRHubConnection: hub => {
-				// 	hub.keepAliveIntervalInMilliseconds = 2000
-				// }
-			}
-		);
+		hubFactory.create({
+			key: connectionKey,
+			endpointUri: `http://localhost:6600/real-time/hero`,
+			// configureSignalRHubConnection: hub => {
+			// 	hub.keepAliveIntervalInMilliseconds = 2000
+			// }
+		});
 		this.connection = hubFactory.get<HeroHub>(connectionKey);
 	}
 
-	get(): HubConnection<HeroHub> { return this.connection; }
+	get(): HubConnection<HeroHub> {
+		return this.connection;
+	}
 
 	send$(): Observable<string> {
-		return this.connection.on<string>("Send");
+		return this.connection.on("Send");
 	}
 
 	heroChanged$(): Observable<Hero> {
-		return this.connection.on<Hero>("HeroChanged");
+		return this.connection.on("HeroChanged");
 	}
 
 	addToGroup$(groupId: string): Observable<void> {
@@ -69,5 +70,4 @@ export class HeroHubClient {
 	addToGroups$(groups: string[]): Observable<void> {
 		return this.connection.send("AddToGroups", groups);
 	}
-
 }

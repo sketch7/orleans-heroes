@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.Extensions.DependencyInjection;
@@ -81,7 +82,9 @@ public sealed class HeroesWebApplicationFactory : WebApplicationFactory<Program>
 		var builder = new HubConnectionBuilder()
 			.WithUrl(new Uri(Server.BaseAddress, hubPath), options =>
 			{
-				// Route SignalR through the in-process test server
+				// TestServer exposes HTTP through its handler; WebSockets and SSE require
+				// separate streaming adapters. Keep negotiation and polling in process.
+				options.Transports = HttpTransportType.LongPolling;
 				options.HttpMessageHandlerFactory = _ => Server.CreateHandler();
 
 				if (!string.IsNullOrEmpty(tokenKey))

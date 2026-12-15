@@ -1,14 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal, ChangeDetectionStrategy } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+
 import { SignalrComponent } from "./signalr/signalr.component";
 
 @Component({
-	selector: 'app-root',
+	selector: "app-root",
 	imports: [SignalrComponent, RouterOutlet],
-	templateUrl: './app.html',
-	styleUrl: './app.css',
+	templateUrl: "./app.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
+	styleUrl: "./app.css",
 })
 export class App {
-
-	protected readonly title = signal('ng-client');
+	protected readonly title = signal("ng-client");
 }

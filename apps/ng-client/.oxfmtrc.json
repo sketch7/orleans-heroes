@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": true,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "arrowParens": "avoid",
+  "bracketSameLine": true,
+  "bracketSpacing": true,
+  "sortPackageJson": false,
+  "sortImports": {
+    "groups": [
+      ["side_effect", "builtin", "external"],
+      ["parent", "sibling", "index"]
+    ],
+    "newlinesBetween": true
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "coverage/**",
+    "*.lock",
+    "pnpm-lock.yaml",
+    ".superpowers",
+    ".codebase-memory",
+    ".worktrees",
+    ".agents/skills/*",
+    "!.agents/skills/arcane-*"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.json", "**/*.jsonc", "**/*.md"],
+      "options": {
+        "useTabs": false,
+        "tabWidth": 2
+      }
+    }
+  ]
+}
