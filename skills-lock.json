@@ -1,30 +1,37 @@
 {
-  "version": 1,
   "skills": {
     "csharp-async-patterns": {
+      "computedHash": "",
       "source": "thebushidocollective/han",
-      "sourceType": "github",
-      "computedHash": "7e7454ae5af7ee250e40e66cf22dba6bac8d778d4c3a007fc50bf10367e00044"
+      "sourceType": "github"
     },
     "csharp-nullable-types": {
+      "computedHash": "",
       "source": "thebushidocollective/han",
-      "sourceType": "github",
-      "computedHash": "d05519d24ea9166506a3302d2642a7ad4722506a87e13c0424a3bd61ac4f9f3c"
+      "sourceType": "github"
     },
     "dotnet-10-csharp-14": {
+      "computedHash": "",
       "source": "mhagrelius/dotfiles",
-      "sourceType": "github",
-      "computedHash": "9cf6f204c46377203415bced22b9d56c844aece170bb6aa5afab2fe50d7e78fb"
+      "sourceType": "github"
     },
     "microsoft-docs": {
+      "computedHash": "5623ad7ebdfa9aebeed0aa839720b4de87ee808e8ababa7c2ac118feb592a177",
       "source": "github/awesome-copilot",
-      "sourceType": "github",
-      "computedHash": "e49127ff2162330ac79bfde9e7ed1297df15be9ade09164fdebfe697153fcc36"
+      "sourceType": "github"
     },
     "modern-csharp-coding-standards": {
+      "computedHash": "",
       "source": "aaronontheweb/dotnet-skills",
-      "sourceType": "github",
-      "computedHash": "38d6547db382a391ed740eef9d376f718639d27ecafe5bdedb981001b190acc9"
+      "sourceType": "github"
+    },
+    "ssv-signalr-client": {
+      "computedHash": "43ebc2a0fabe1a6db848cc1c2246d11663e2f70f0deda3f729030f39bf48b2fe",
+      "skillPath": "skills/ssv-signalr-client/SKILL.md",
+      "source": "@ssv/signalr-client",
+      "sourceType": "node_modules",
+      "version": "6.0.0-rc.3"
     }
-  }
+  },
+  "version": 2
 }

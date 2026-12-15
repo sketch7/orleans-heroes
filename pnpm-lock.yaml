@@ -216,8 +216,8 @@ importers:
         specifier: ^10.0.11
         version: 10.0.11
       '@ssv/signalr-client':
-        specifier: 6.0.0-rc.2
-        version: 6.0.0-rc.2(@microsoft/signalr@10.0.11)(rxjs@7.8.2)
+        specifier: 6.0.0-rc.3
+        version: 6.0.0-rc.3(@microsoft/signalr@10.0.11)(rxjs@7.8.2)
       rxjs:
         specifier: ~7.8.2
         version: 7.8.2
@@ -1705,8 +1705,8 @@ packages:
     resolution: {integrity: sha512-HGOsi3ymbp3Dzc/8YrKl547uK1VAa8EPj1hzd9FFS2lnVU12dtFqaGONC00aOXxfiLU+veFJfgTxMwT8nbNP5A==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
 
-  '@ssv/signalr-client@6.0.0-rc.2':
-    resolution: {integrity: sha512-YgCXhGJMKPIWmsngsM+6h1/jVgt7h6/mip1NzGyeCnR3fPi4AtZcLZfndoAJ7TOF88qXaT4WLczAaL4DswjhNA==}
+  '@ssv/signalr-client@6.0.0-rc.3':
+    resolution: {integrity: sha512-idwx2lHUpBXtWxu+pqcG/ARa7MQl3frK3/zyQK+X4cbh61g/HF/1z26alBaVyKFT08TIzE4xfYvDjIN47+UOfg==}
     peerDependencies:
       '@microsoft/signalr': '>=8.0.0'
       rxjs: '>=7.8.0'
@@ -4080,7 +4080,7 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@ssv/signalr-client@6.0.0-rc.2(@microsoft/signalr@10.0.11)(rxjs@7.8.2)':
+  '@ssv/signalr-client@6.0.0-rc.3(@microsoft/signalr@10.0.11)(rxjs@7.8.2)':
     dependencies:
       '@microsoft/signalr': 10.0.11
       rxjs: 7.8.2

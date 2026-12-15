@@ -235,3 +235,8 @@ _artifact
 Thumbs.db
 # Angular application build output
 /apps/ng-client/dist/
+
+# skills:start
+/.agents/skills/ssv-signalr-client
+/.claude/skills/ssv-signalr-client
+# skills:end
