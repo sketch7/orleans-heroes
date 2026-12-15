@@ -26,11 +26,11 @@
       "sourceType": "github"
     },
     "ssv-signalr-client": {
-      "computedHash": "43ebc2a0fabe1a6db848cc1c2246d11663e2f70f0deda3f729030f39bf48b2fe",
+      "computedHash": "6dcf46b1ecfe3bf6abb38526c09773e0937d7e809e8c52312ed88858c0078044",
       "skillPath": "skills/ssv-signalr-client/SKILL.md",
       "source": "@ssv/signalr-client",
       "sourceType": "node_modules",
-      "version": "6.0.0-rc.3"
+      "version": "6.0.0-rc.4"
     }
   },
   "version": 2

@@ -110,18 +110,20 @@ export class SignalrComponent {
 
 	connect() {
 		this.hubConnection
-			.connect(() => {
-				console.log("setting data..");
-				return { token: "cla-key" };
+			.connect({
+				data: () => {
+					console.log("setting data..");
+					return { token: "cla-key" };
+				},
 			})
-			.pipe(takeUntilDestroyed(this.#destroyRef))
-			.subscribe(() => {
-				console.log(`${this.#source} connected!!`);
-			});
+			.then(
+				() => console.log(`${this.#source} connected!!`),
+				(error: unknown) => console.error(`${this.#source} connect failed`, error),
+			);
 	}
 
 	send() {
-		this.hubConnection.send("StreamUnsubscribe", "fakeMethod", "sad").subscribe();
+		void this.hubConnection.send("StreamUnsubscribe", "fakeMethod", "sad");
 	}
 
 	subscribeToGroup() {
@@ -133,7 +135,7 @@ export class SignalrComponent {
 	}
 
 	invoke() {
-		this.hubConnection.invoke("Echo", "fucking builds").subscribe(x => console.log(`${this.#source} invoke :: result`, x));
+		void this.hubConnection.invoke("Echo", "fucking builds").then(x => console.log(`${this.#source} invoke :: result`, x));
 	}
 
 	setData() {
@@ -142,7 +144,7 @@ export class SignalrComponent {
 	}
 
 	disconnect() {
-		this.hubConnection.disconnect().subscribe();
+		void this.hubConnection.disconnect();
 	}
 
 	dispose() {

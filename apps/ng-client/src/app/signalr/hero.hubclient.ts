@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 import { HubConnectionFactory, HubConnection } from "@ssv/signalr-client";
-import { Observable } from "rxjs";
+import { defer, Observable } from "rxjs";
 
 export interface Hero {
 	id: string;
@@ -64,10 +64,10 @@ export class HeroHubClient {
 	}
 
 	addToGroup$(groupId: string): Observable<void> {
-		return this.connection.send("AddToGroup", groupId);
+		return defer(() => this.connection.send("AddToGroup", groupId));
 	}
 
 	addToGroups$(groups: string[]): Observable<void> {
-		return this.connection.send("AddToGroups", groups);
+		return defer(() => this.connection.send("AddToGroups", groups));
 	}
 }
