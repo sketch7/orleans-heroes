@@ -1,6 +1,5 @@
 import { TestBed } from "@angular/core/testing";
 import { HubConnection, HubConnectionFactory } from "@ssv/signalr-client";
-import { of } from "rxjs";
 import { vi } from "vitest";
 
 import { App } from "./app";
@@ -9,7 +8,7 @@ import { HeroHubClient } from "./signalr/hero.hubclient";
 describe("App", () => {
 	beforeEach(async () => {
 		// Exercise the real typed hub and event subscriptions without opening a network connection.
-		vi.spyOn(HubConnection.prototype, "connect").mockReturnValue(of(undefined));
+		vi.spyOn(HubConnection.prototype, "connect").mockResolvedValue();
 		await TestBed.configureTestingModule({
 			imports: [App],
 			providers: [HubConnectionFactory],

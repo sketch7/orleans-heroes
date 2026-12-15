@@ -110,30 +110,35 @@ export class SignalrComponent {
 
 	connect() {
 		this.hubConnection
-			.connect(() => {
-				console.log("setting data..");
-				return { token: "cla-key" };
+			.connect({
+				data: () => {
+					console.log("setting data..");
+					return { token: "cla-key" };
+				},
 			})
-			.pipe(takeUntilDestroyed(this.#destroyRef))
-			.subscribe(() => {
-				console.log(`${this.#source} connected!!`);
-			});
+			.then(
+				() => console.log(`${this.#source} connected!!`),
+				(error: unknown) => console.error(`${this.#source} connect failed`, error),
+			);
 	}
 
 	send() {
-		this.hubConnection.send("StreamUnsubscribe", "fakeMethod", "sad");
+		void this.hubConnection.send("StreamUnsubscribe", "fakeMethod", "sad");
 	}
 
 	subscribeToGroup() {
-		this.#hubClient.addToGroup$(this.selectedGroupId());
+		this.#hubClient.addToGroup$(this.selectedGroupId()).subscribe();
 	}
 
 	subscribeToGroups() {
-		this.#hubClient.addToGroups$(["lol/hero", "hots/hero"]);
+		this.#hubClient.addToGroups$(["lol/hero", "hots/hero"]).subscribe();
 	}
 
 	invoke() {
-		this.hubConnection.invoke("Echo", "fucking builds").subscribe(x => console.log(`${this.#source} invoke :: result`, x));
+		void this.hubConnection.invoke("Echo", "fucking builds").then(
+			x => console.log(`${this.#source} invoke :: result`, x),
+			(error: unknown) => console.error(`${this.#source} invoke failed`, error),
+		);
 	}
 
 	setData() {
@@ -142,7 +147,7 @@ export class SignalrComponent {
 	}
 
 	disconnect() {
-		this.hubConnection.disconnect().subscribe();
+		void this.hubConnection.disconnect();
 	}
 
 	dispose() {
