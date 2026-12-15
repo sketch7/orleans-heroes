@@ -135,7 +135,10 @@ export class SignalrComponent {
 	}
 
 	invoke() {
-		void this.hubConnection.invoke("Echo", "fucking builds").then(x => console.log(`${this.#source} invoke :: result`, x));
+		void this.hubConnection.invoke("Echo", "fucking builds").then(
+			x => console.log(`${this.#source} invoke :: result`, x),
+			(error: unknown) => console.error(`${this.#source} invoke failed`, error),
+		);
 	}
 
 	setData() {
