@@ -12,7 +12,7 @@
 
     <!-- vendors -->
     <OrleansVersion>10.4.2</OrleansVersion>
-    <SignalROrleansVersion>9.0.0-rc.3</SignalROrleansVersion>
+    <SignalROrleansVersion>9.0.0-rc.12</SignalROrleansVersion>
     <!-- <SignalROrleansVersion>link</SignalROrleansVersion> -->
     <MultitenancyVersion>1.0.0</MultitenancyVersion>
     <!-- <MultitenancyVersion>link</MultitenancyVersion> -->
